@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>LED SIGN CONTROL</title>
+</head>
+<body style="background-color:#ffffff;" id="body">
+    <input type="radio" id = "mode" name="mode" value="solid">solid color <input type="color" id="color" value="#ff0000">
+    <br>
+    <input type="radio" id = "mode" name="mode" value="gradient">gradient color <input type="color" id="color2" value="#ff0000">
+    <br>
+    <input type="radio" id = "mode" name="mode" value="rainbow">rainbow
+    <br>
+    <button type="button" id="input" onclick="apply()">SEND</button>
+    <script>
+        function apply(){
+            const currentUrl = window.location.hostname; 
+            console.log(currentUrl); 
+            color = document.getElementById('color').value; 
+            color2 = document.getElementById("color2").value; 
+            mode = document.querySelector('input[name="mode"]:checked').value; 
+            document.getElementById("body").style = String("background-color:" + color + ";"); 
+            fetch(currentUrl, {
+                headers: {
+                "mode":mode,
+                "color":color,
+                "color2":color2  
+                }
+});
+        }
+    </script>
+</body>
+</html>
